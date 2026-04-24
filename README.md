@@ -1,20 +1,17 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# NeuroSync
 
-# Run and deploy your AI Studio app
+## Local development
 
-This contains everything you need to run your app locally.
+1. `npm install`
+2. Copy `.env.local.example` to `.env.local`
+3. Fill `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and `SESSION_SECRET`
+4. Run `npm run db:generate`
+5. Run `npm run db:migrate`
+6. Run `npm run db:seed`
+7. Run `npm run dev`
 
-View your app in AI Studio: https://ai.studio/apps/552aabff-6cdd-40e2-bf3d-2ea78d136ec2
+If you do not provide `TURSO_DATABASE_URL` locally, the app falls back to `file:./neurosync.local.db` for development-only database commands.
 
-## Run Locally
+## Production
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Deploy as a `Next.js` app on Netlify with the same environment variables.
